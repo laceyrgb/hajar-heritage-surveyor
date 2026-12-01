@@ -1,0 +1,663 @@
+{
+ "total_arabian": 1631,
+ "gulf": 73,
+ "sites": [
+  {
+   "lat": 22.5,
+   "lng": 52.5,
+   "name": "redacted",
+   "category": 0,
+   "pleiades_id": "29556",
+   "feature_types": "people",
+   "description": "redacted"
+  },
+  {
+   "lat": 25.2,
+   "lng": 55.2,
+   "name": "redacted",
+   "category": 0,
+   "pleiades_id": "29617",
+   "feature_types": "settlement, archaeological-site",
+   "description": "redacted"
+  },
+  {
+   "lat": 23.9,
+   "lng": 58.1,
+   "name": "redacted",
+   "category": 0,
+   "pleiades_id": "29620",
+   "feature_types": "archipelago",
+   "description": "redacted"
+  },
+  {
+   "lat": 23.2,
+   "lng": 57.3,
+   "name": "redacted",
+   "category": 0,
+   "pleiades_id": "29621",
+   "feature_types": "mountain",
+   "description": "redacted"
+  },
+  {
+   "lat": 26.5,
+   "lng": 54.0,
+   "name": "redacted",
+   "category": 0,
+   "pleiades_id": "29630",
+   "feature_types": "island",
+   "description": "redacted"
+  },
+  {
+   "lat": 22.5,
+   "lng": 59.8,
+   "name": "redacted",
+   "category": 0,
+   "pleiades_id": "29633",
+   "feature_types": "cape",
+   "description": "redacted"
+  },
+  {
+   "lat": 23.6,
+   "lng": 58.6,
+   "name": "redacted",
+   "category": 0,
+   "pleiades_id": "29635",
+   "feature_types": "settlement",
+   "description": "redacted"
+  },
+  {
+   "lat": 26.8,
+   "lng": 55.8,
+   "name": "redacted",
+   "category": 0,
+   "pleiades_id": "29691",
+   "feature_types": "island",
+   "description": "redacted"
+  },
+  {
+   "lat": 20.4,
+   "lng": 58.8,
+   "name": "redacted",
+   "category": 0,
+   "pleiades_id": "29743",
+   "feature_types": "island",
+   "description": "redacted"
+  },
+  {
+   "lat": 24.4,
+   "lng": 56.7,
+   "name": "redacted",
+   "category": 0,
+   "pleiades_id": "29766",
+   "feature_types": "settlement",
+   "description": "redacted"
+  },
+  {
+   "lat": 22.7,
+   "lng": 58.1,
+   "name": "redacted",
+   "category": 3,
+   "pleiades_id": "29806",
+   "feature_types": "cemetery",
+   "description": "redacted"
+  },
+  {
+   "lat": 22.7,
+   "lng": 58.1,
+   "name": "redacted",
+   "category": 0,
+   "pleiades_id": "825405630",
+   "feature_types": "settlement",
+   "description": "redacted"
+  },
+  {
+   "lat": 22.7,
+   "lng": 57.2,
+   "name": "redacted",
+   "category": 0,
+   "pleiades_id": "885585407",
+   "feature_types": "settlement",
+   "description": "redacted"
+  },
+  {
+   "lat": 26.2,
+   "lng": 50.5,
+   "name": "redacted",
+   "category": 0,
+   "pleiades_id": "56036937",
+   "feature_types": "temple-2",
+   "description": "redacted"
+  },
+  {
+   "lat": 26.2,
+   "lng": 50.5,
+   "name": "redacted",
+   "category": 0,
+   "pleiades_id": "56036938",
+   "feature_types": "settlement",
+   "description": "redacted"
+  },
+  {
+   "lat": 23.2,
+   "lng": 57.3,
+   "name": "redacted",
+   "category": 0,
+   "pleiades_id": "921321520",
+   "feature_types": "mountain",
+   "description": "redacted"
+  },
+  {
+   "lat": 23.6,
+   "lng": 58.2,
+   "name": "redacted",
+   "category": 0,
+   "pleiades_id": "948469633",
+   "feature_types": "findspot",
+   "description": "redacted"
+  },
+  {
+   "lat": 26.2,
+   "lng": 50.5,
+   "name": "redacted",
+   "category": 0,
+   "pleiades_id": "735813351",
+   "feature_types": "findspot, archaeological-site",
+   "description": "redacted"
+  },
+  {
+   "lat": 23.3,
+   "lng": 56.7,
+   "name": "redacted",
+   "category": 0,
+   "pleiades_id": "781303640",
+   "feature_types": "settlement, cemetery, archaeological-site",
+   "description": "redacted"
+  },
+  {
+   "lat": 25.6,
+   "lng": 55.6,
+   "name": "redacted",
+   "category": 0,
+   "pleiades_id": "111227891",
+   "feature_types": "island",
+   "description": "redacted"
+  },
+  {
+   "lat": 22.7,
+   "lng": 59.4,
+   "name": "redacted",
+   "category": 3,
+   "pleiades_id": "586277025",
+   "feature_types": "tomb",
+   "description": "redacted"
+  },
+  {
+   "lat": 22.7,
+   "lng": 59.4,
+   "name": "redacted",
+   "category": 0,
+   "pleiades_id": "431950550",
+   "feature_types": "settlement, archaeological-site",
+   "description": "redacted"
+  },
+  {
+   "lat": 26.1,
+   "lng": 50.5,
+   "name": "redacted",
+   "category": 0,
+   "pleiades_id": "933683602",
+   "feature_types": "cultural-landscape",
+   "description": "redacted"
+  },
+  {
+   "lat": 26.1,
+   "lng": 50.5,
+   "name": "redacted",
+   "category": 3,
+   "pleiades_id": "424659854",
+   "feature_types": "cemetery",
+   "description": "redacted"
+  },
+  {
+   "lat": 25.7,
+   "lng": 56.0,
+   "name": "redacted",
+   "category": 3,
+   "pleiades_id": "12263439",
+   "feature_types": "cemetery, hill",
+   "description": "redacted"
+  },
+  {
+   "lat": 25.3,
+   "lng": 55.5,
+   "name": "redacted",
+   "category": 0,
+   "pleiades_id": "969006334",
+   "feature_types": "fortified-settlement, archaeological-site",
+   "description": "redacted"
+  },
+  {
+   "lat": 26.1,
+   "lng": 50.5,
+   "name": "redacted",
+   "category": 3,
+   "pleiades_id": "503873393",
+   "feature_types": "cemetery",
+   "description": "redacted"
+  },
+  {
+   "lat": 26.2,
+   "lng": 50.5,
+   "name": "redacted",
+   "category": 0,
+   "pleiades_id": "291184549",
+   "feature_types": "temple-2",
+   "description": "redacted"
+  },
+  {
+   "lat": 25.3,
+   "lng": 56.4,
+   "name": "redacted",
+   "category": 3,
+   "pleiades_id": "753895541",
+   "feature_types": "cemetery",
+   "description": "redacted"
+  },
+  {
+   "lat": 26.1,
+   "lng": 50.5,
+   "name": "redacted",
+   "category": 3,
+   "pleiades_id": "574183541",
+   "feature_types": "cemetery, archaeological-site, tumulus",
+   "description": "redacted"
+  },
+  {
+   "lat": 25.6,
+   "lng": 56.3,
+   "name": "redacted",
+   "category": 3,
+   "pleiades_id": "369438237",
+   "feature_types": "tomb",
+   "description": "redacted"
+  },
+  {
+   "lat": 26.2,
+   "lng": 50.5,
+   "name": "redacted",
+   "category": 3,
+   "pleiades_id": "932427",
+   "feature_types": "cemetery",
+   "description": "redacted"
+  },
+  {
+   "lat": 26.7,
+   "lng": 50.0,
+   "name": "redacted",
+   "category": 0,
+   "pleiades_id": "932428",
+   "feature_types": "settlement",
+   "description": "redacted"
+  },
+  {
+   "lat": 26.2,
+   "lng": 50.5,
+   "name": "redacted",
+   "category": 3,
+   "pleiades_id": "932429",
+   "feature_types": "cemetery, archaeological-site",
+   "description": "redacted"
+  },
+  {
+   "lat": 26.9,
+   "lng": 48.8,
+   "name": "redacted",
+   "category": 0,
+   "pleiades_id": "932430",
+   "feature_types": "settlement, settlement-modern",
+   "description": "redacted"
+  },
+  {
+   "lat": 26.3,
+   "lng": 50.2,
+   "name": "redacted",
+   "category": 0,
+   "pleiades_id": "932431",
+   "feature_types": "settlement, settlement-modern",
+   "description": "redacted"
+  },
+  {
+   "lat": 26.3,
+   "lng": 50.6,
+   "name": "redacted",
+   "category": 0,
+   "pleiades_id": "932432",
+   "feature_types": "island",
+   "description": "redacted"
+  },
+  {
+   "lat": 23.2,
+   "lng": 57.3,
+   "name": "redacted",
+   "category": 0,
+   "pleiades_id": "932433",
+   "feature_types": "mountain",
+   "description": "redacted"
+  },
+  {
+   "lat": 25.5,
+   "lng": 49.7,
+   "name": "redacted",
+   "category": 0,
+   "pleiades_id": "932435",
+   "feature_types": "settlement",
+   "description": "redacted"
+  },
+  {
+   "lat": 25.4,
+   "lng": 56.1,
+   "name": "redacted",
+   "category": 0,
+   "pleiades_id": "932436",
+   "feature_types": "settlement-modern",
+   "description": "redacted"
+  },
+  {
+   "lat": 25.4,
+   "lng": 50.1,
+   "name": "redacted",
+   "category": 0,
+   "pleiades_id": "932438",
+   "feature_types": "region, label",
+   "description": "redacted"
+  },
+  {
+   "lat": 26.6,
+   "lng": 50.1,
+   "name": "redacted",
+   "category": 0,
+   "pleiades_id": "932442",
+   "feature_types": "water-open",
+   "description": "redacted"
+  },
+  {
+   "lat": 25.1,
+   "lng": 51.2,
+   "name": "redacted",
+   "category": 0,
+   "pleiades_id": "932444",
+   "feature_types": "label, people",
+   "description": "redacted"
+  },
+  {
+   "lat": 26.4,
+   "lng": 50.1,
+   "name": "redacted",
+   "category": 0,
+   "pleiades_id": "932447",
+   "feature_types": "settlement",
+   "description": "redacted"
+  },
+  {
+   "lat": 26.5,
+   "lng": 50.1,
+   "name": "redacted",
+   "category": 0,
+   "pleiades_id": "932448",
+   "feature_types": "settlement",
+   "description": "redacted"
+  },
+  {
+   "lat": 26.3,
+   "lng": 50.1,
+   "name": "redacted",
+   "category": 0,
+   "pleiades_id": "932449",
+   "feature_types": "settlement, findspot",
+   "description": "redacted"
+  },
+  {
+   "lat": 25.6,
+   "lng": 56.3,
+   "name": "redacted",
+   "category": 0,
+   "pleiades_id": "932450",
+   "feature_types": "settlement-modern",
+   "description": "redacted"
+  },
+  {
+   "lat": 26.0,
+   "lng": 50.5,
+   "name": "redacted",
+   "category": 0,
+   "pleiades_id": "932452",
+   "feature_types": "label, people",
+   "description": "redacted"
+  },
+  {
+   "lat": 25.6,
+   "lng": 55.6,
+   "name": "redacted",
+   "category": 0,
+   "pleiades_id": "932456",
+   "feature_types": "island",
+   "description": "redacted"
+  },
+  {
+   "lat": 25.4,
+   "lng": 49.7,
+   "name": "redacted",
+   "category": 0,
+   "pleiades_id": "932459",
+   "feature_types": "settlement",
+   "description": "redacted"
+  },
+  {
+   "lat": 26.9,
+   "lng": 49.6,
+   "name": "redacted",
+   "category": 0,
+   "pleiades_id": "932461",
+   "feature_types": "settlement",
+   "description": "redacted"
+  },
+  {
+   "lat": 25.5,
+   "lng": 49.7,
+   "name": "redacted",
+   "category": 0,
+   "pleiades_id": "932462",
+   "feature_types": "settlement",
+   "description": "redacted"
+  },
+  {
+   "lat": 26.2,
+   "lng": 50.5,
+   "name": "redacted",
+   "category": 3,
+   "pleiades_id": "932463",
+   "feature_types": "cemetery",
+   "description": "redacted"
+  },
+  {
+   "lat": 26.4,
+   "lng": 56.4,
+   "name": "redacted",
+   "category": 0,
+   "pleiades_id": "932464",
+   "feature_types": "island, settlement",
+   "description": "redacted"
+  },
+  {
+   "lat": 25.9,
+   "lng": 56.0,
+   "name": "redacted",
+   "category": 0,
+   "pleiades_id": "932465",
+   "feature_types": "peninsula, island, settlement",
+   "description": "redacted"
+  },
+  {
+   "lat": 26.2,
+   "lng": 50.5,
+   "name": "redacted",
+   "category": 3,
+   "pleiades_id": "932467",
+   "feature_types": "cemetery",
+   "description": "redacted"
+  },
+  {
+   "lat": 26.4,
+   "lng": 56.5,
+   "name": "redacted",
+   "category": 0,
+   "pleiades_id": "932470",
+   "feature_types": "cape",
+   "description": "redacted"
+  },
+  {
+   "lat": 25.8,
+   "lng": 56.2,
+   "name": "redacted",
+   "category": 0,
+   "pleiades_id": "932472",
+   "feature_types": "people",
+   "description": "redacted"
+  },
+  {
+   "lat": 25.5,
+   "lng": 55.6,
+   "name": "redacted",
+   "category": 0,
+   "pleiades_id": "932474",
+   "feature_types": "settlement",
+   "description": "redacted"
+  },
+  {
+   "lat": 26.2,
+   "lng": 50.5,
+   "name": "redacted",
+   "category": 0,
+   "pleiades_id": "932478",
+   "feature_types": "settlement, archaeological-site",
+   "description": "redacted"
+  },
+  {
+   "lat": 26.6,
+   "lng": 50.0,
+   "name": "redacted",
+   "category": 0,
+   "pleiades_id": "932479",
+   "feature_types": "settlement, port",
+   "description": "redacted"
+  },
+  {
+   "lat": 25.5,
+   "lng": 51.2,
+   "name": "redacted",
+   "category": 0,
+   "pleiades_id": "932481",
+   "feature_types": "label",
+   "description": "redacted"
+  },
+  {
+   "lat": 25.5,
+   "lng": 55.6,
+   "name": "redacted",
+   "category": 0,
+   "pleiades_id": "932482",
+   "feature_types": "settlement, archaeological-site",
+   "description": "redacted"
+  },
+  {
+   "lat": 26.9,
+   "lng": 48.7,
+   "name": "redacted",
+   "category": 0,
+   "pleiades_id": "932483",
+   "feature_types": "settlement",
+   "description": "redacted"
+  },
+  {
+   "lat": 26.1,
+   "lng": 50.5,
+   "name": "redacted",
+   "category": 0,
+   "pleiades_id": "932484",
+   "feature_types": "label, people",
+   "description": "redacted"
+  },
+  {
+   "lat": 26.0,
+   "lng": 50.5,
+   "name": "redacted",
+   "category": 0,
+   "pleiades_id": "932485",
+   "feature_types": "island, label",
+   "description": "redacted"
+  },
+  {
+   "lat": 25.6,
+   "lng": 49.8,
+   "name": "redacted",
+   "category": 0,
+   "pleiades_id": "933182",
+   "feature_types": "mine-2",
+   "description": "redacted"
+  },
+  {
+   "lat": 25.7,
+   "lng": 51.6,
+   "name": "redacted",
+   "category": 0,
+   "pleiades_id": "702560544",
+   "feature_types": "archaeological-site",
+   "description": "redacted"
+  },
+  {
+   "lat": 26.2,
+   "lng": 50.5,
+   "name": "redacted",
+   "category": 0,
+   "pleiades_id": "324412039",
+   "feature_types": "findspot",
+   "description": "redacted"
+  },
+  {
+   "lat": 26.2,
+   "lng": 50.5,
+   "name": "redacted",
+   "category": 3,
+   "pleiades_id": "314289452",
+   "feature_types": "cemetery",
+   "description": "redacted"
+  },
+  {
+   "lat": 26.5,
+   "lng": 56.2,
+   "name": "redacted",
+   "category": 0,
+   "pleiades_id": "1010946",
+   "feature_types": "strait",
+   "description": "redacted"
+  },
+  {
+   "lat": 24.5,
+   "lng": 54.4,
+   "name": "redacted",
+   "category": 0,
+   "pleiades_id": "641191180",
+   "feature_types": "settlement, settlement-modern",
+   "description": "redacted"
+  },
+  {
+   "lat": 25.6,
+   "lng": 55.6,
+   "name": "redacted",
+   "category": 0,
+   "pleiades_id": "191480805",
+   "feature_types": "church-2, monastery, archaeological-site",
+   "description": "redacted"
+  }
+ ]
+}

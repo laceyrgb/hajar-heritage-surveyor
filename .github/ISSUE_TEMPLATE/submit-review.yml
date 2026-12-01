@@ -1,0 +1,82 @@
+name: Submit Reviewed Detections
+description: Upload your reviewed candidate JSON so it can be merged into the training set
+title: "[review] "
+labels: ["contribution", "review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Submit Reviewed Candidate Detections
+
+        Thank you for contributing! Your reviews directly improve the model.
+
+        **How to contribute:**
+        1. Visit the dashboard: https://laceyrgb.github.io/hajar-heritage-surveyor/
+        2. Review candidates (confirm / flag / dismiss). Add notes and feature type where possible.
+        3. Click ↓ DOWNLOAD or EXPORT → Download reviewed JSON
+        4. **Attach the JSON file to this issue** (drag-and-drop into the description below)
+
+  - type: input
+    id: contributor
+    attributes:
+      label: Contributor name / handle
+      description: How would you like to be credited? (Leave blank to remain anonymous)
+    validations:
+      required: false
+
+  - type: dropdown
+    id: dataset
+    attributes:
+      label: Which dataset did you review?
+      options:
+        - Mountain candidates (RAK foothills, ⛰)
+        - Submerged candidates (offshore shelf, 🌊)
+        - Both
+        - Other / custom batch
+    validations:
+      required: true
+
+  - type: input
+    id: count_reviewed
+    attributes:
+      label: How many candidates did you review?
+    validations:
+      required: true
+
+  - type: textarea
+    id: methodology
+    attributes:
+      label: Methodology notes
+      description: How did you approach the review? Any patterns you noticed, ambiguous cases worth flagging?
+      placeholder: |
+        e.g. "Used Esri + Wayback 2019 to cross-check. Dismissed everything on slopes >25°
+        with no visible structure. Flagged anything that looked like a wall trace even if
+        the polygon was off — needs ground truth."
+    validations:
+      required: false
+
+  - type: textarea
+    id: standout_finds
+    attributes:
+      label: Stand-out finds
+      description: Any candidates you want to highlight? Include their IDs and what's interesting.
+      placeholder: "RF3-0042 — clear rectangular compound visible in Google but not Esri. RF3-0078 — possible falaj line running NE."
+    validations:
+      required: false
+
+  - type: textarea
+    id: review_file
+    attributes:
+      label: Reviewed JSON file
+      description: Drag-and-drop the downloaded reviewed_detections JSON file here.
+      placeholder: Drop the JSON here, or upload via the attachment icon below.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Confirmation
+      options:
+        - label: I confirm I have permission to share these reviews and they may be merged into the public training dataset under the same license as the project (MIT)
+          required: true

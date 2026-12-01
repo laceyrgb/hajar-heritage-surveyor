@@ -1,0 +1,217 @@
+# ============================================================
+# HAJAR HERITAGE SURVEYOR — Pipeline Configuration
+# ============================================================
+# Central config for all pipeline stages.
+# Override any value via environment variable or CLI flag.
+# ============================================================
+
+project:
+  name: "Hajar Heritage Surveyor"
+  version: "3.0"
+  codename: "HAJAR-HER"  # OpenClaw project codename
+
+# --- Area of Interest ---
+aoi:
+  primary:
+    name: "UAE Al Hajar Mountains"
+    west: 55.9
+    east: 56.4
+    south: 24.9
+    north: 25.6
+  proving_ground:
+    name: "RAK/Musandam foothills"
+    # Extent of the 26 RAK-emirate sites in uae_archaeological_sites_v2.json,
+    # plus ~3km (~0.03 deg) buffer. Extends north of aoi.primary (north=25.6).
+    west: 56.0
+    east: 56.3
+    south: 25.1
+    north: 25.7
+  musandam_mountain:
+    name: "Musandam mountain interior (Ru'us al-Jibal — isolated)"
+    # Covers the 150 RF5 "mountain" candidates (candidates_mountain_v5.json,
+    # lat 25.8-26.2 / lng 56.1-56.3) + ~3km buffer. This is the most
+    # isolated, field-inaccessible terrain (drones prohibited) — prime CORONA
+    # archival-scan target. Sits NORTH of proving_ground; disjoint from it.
+    west: 56.0
+    east: 56.4
+    south: 25.8
+    north: 26.2
+  musandam_oman_north:
+    name: "Omani Musandam — N peninsula interior + Khasab (pristine training ground)"
+    # The isolated OMANI side of the northern Hajar: high Ru'us al-Jibal interior
+    # (Jebal Harim, Sayh plateau) + the Khasab approach and northern Shihuh
+    # villages. Near-zero modern development → pristine traditional stone
+    # architecture (incl. bayt al-qufl) sharing construction logic with the RAK
+    # side, so it trains a remote-sensing model for the most isolated terrain.
+    # Extends NORTH/EAST of musandam_mountain. Tile-ingest target (z19 google_sat,
+    # 2026-05-31). NB: imagery only — drones prohibited (regional conflict).
+    west: 56.1
+    east: 56.4
+    south: 25.9
+    north: 26.2
+  concerned_area:
+    name: "Eastern Hajar corridor (operational CORONA target)"
+    # The actual area of interest: unions the RAK proving ground, the Musandam
+    # mountain interior (RF5 review candidates), and the Kalba/Khatm Al Melaha
+    # east coast, + buffer. This is the DEFAULT bbox for historical.corona_acquire.
+    # aoi.proving_ground is the smaller georef-validation subset within this.
+    west: 55.8
+    east: 56.5
+    south: 24.9
+    north: 26.2
+  uae_full:
+    name: "Whole UAE (CORONA archival sweep)"
+    # Full-country bounding box for an exhaustive CORONA scene sweep. The
+    # archaeological signal concentrates in the eastern Hajar (lng > 55.8); the
+    # western box is mostly Empty-Quarter sand sea (low site density) but is
+    # included for completeness per an explicit "whole UAE" request.
+    west: 51.0
+    east: 56.5
+    south: 22.5
+    north: 26.2
+  expansion_zones:
+    - name: "Oman Hajar Range"
+      west: 56.5
+      east: 59.5
+      south: 22.5
+      north: 24.5
+    - name: "Golan Heights"
+      west: 35.6
+      east: 35.9
+      south: 32.7
+      north: 33.1
+    - name: "AlUla/Hegra"
+      west: 37.8
+      east: 38.1
+      south: 26.5
+      north: 26.9
+
+# --- Imagery Acquisition (Stage 1) ---
+imagery:
+  mode: "multitemporal"          # simple | multitemporal | full-stack
+  include_sar: true              # Sentinel-1 SAR integration
+  resolution_m: 10               # Sentinel-2 native resolution
+  grid_size_deg: 0.05            # ~5.5km tiles
+  year_start: 2020
+  year_end: 2025
+  cloud_max_pct: 15
+  seasons:
+    summer: { start_month: 5, end_month: 9 }
+    winter: { start_month: 11, end_month: 3 }
+    spring: { start_month: 3, end_month: 5 }
+    autumn: { start_month: 9, end_month: 11 }
+
+  # --- EOSDA API Connect (local fetch via scripts/eos_fetch.py) ---
+  # Sentinel-2 (~10 m). Server-side renders limited to raw bands + truecolor +
+  # named NDVI; all expression indices derived locally by scripts/eos_indices.py.
+  # EOS_API_KEY is read from env / repo-root .env (gitignored) — never here.
+  eos:
+    # TRIAL = 1000 requests TOTAL (non-renewable); every render tile AND every
+    # search counts. Defaults below keep a single run well under that cap.
+    dataset_id: "sentinel2l2a"      # confirm exact slug against live key (probe)
+    max_cloud_pct: 10
+    since_days: 90
+    zoom_min: 11
+    zoom_max: 12                     # z12 ≈ native for 10 m S2; z13+ only upsamples (raise with paid plan)
+    rpm: 10                          # ~requests/min (EOS default cap)
+    max_requests: 650               # hard cap per run; ~600 for full core tier, leaves trial buffer
+    trial_total_budget: 1000        # informational: lifetime trial allowance
+    tier: "core"                    # core | extended
+    raw_bands: ["B02", "B03", "B04", "B05", "B08", "B8A", "B11", "B12"]
+    raw_zoom_max: 12                # analytical bands stop at z12 (10-20 m) to fit trial
+    hero_renders:                   # colorized dashboard layers (core tier)
+      eos_truecolor: "B04,B03,B02"
+      eos_ndvi: "NDVI"
+    # Full catalog derived locally — see scripts/eos_indices.py INDEX_FUNCS:
+    #   eos_ndre, eos_bsi, eos_clay, eos_iron, eos_ferrous, eos_ndwi,
+    #   eos_mndwi, eos_ndmi, eos_ndbi, eos_bare_brightness
+
+# --- Annotation (Stage 2) ---
+annotation:
+  chip_size_px: 512
+  overlap_px: 64
+  min_valid_pct: 0.7
+  bootstrap_from_database: true  # Use training_sites_database.py
+  negative_sample_ratio: 2.0     # 2x negatives per positive
+  train_split: 0.80
+  val_split: 0.15
+  test_split: 0.05
+
+# --- Detection Categories ---
+# rock_art_site (5) excluded from detection — invisible at 10m resolution.
+# Kept in training_sites_database.py as "survey candidate zone" metadata.
+categories:
+  0: { name: "stone_settlement", color: "#E8A838", min_area_m2: 100, max_area_m2: 500000 }
+  1: { name: "terraced_field", color: "#6BBF59", min_area_m2: 500, max_area_m2: 1000000 }
+  2: { name: "falaj_channel", color: "#4A9BD9", min_area_m2: 50, max_area_m2: 100000 }
+  3: { name: "burial_cairn", color: "#B07AA1", min_area_m2: 25, max_area_m2: 5000 }
+  4: { name: "watchtower", color: "#FF6B6B", min_area_m2: 25, max_area_m2: 10000 }
+
+# --- Model Training (Stage 3) ---
+training:
+  # Two-phase transfer learning (Berganzo-Besga / Casini methodology)
+  # Phase 1: freeze backbone, train head only (fast domain adaptation)
+  # Phase 2: unfreeze all, lower LR, full fine-tuning
+  model: "yolov8m.pt"
+  epochs: 300
+  batch_size: 16
+  image_size: 512           # Match chip size exactly
+  patience: 50
+  optimizer: "SGD"
+  lr0: 0.01                 # Phase 1 LR (reduce to 0.001 for Phase 2)
+  lrf: 0.01                 # Final LR fraction (cosine schedule)
+  cos_lr: true
+  warmup_epochs: 3
+  freeze: 10                # Phase 1: freeze first 10 backbone layers
+  fl_gamma: 1.5             # Focal loss — critical for class imbalance
+  cls_pw: 0.5               # Inverse-frequency class weighting
+  max_det: 50               # Archaeology = sparse detections per chip
+  augmentation:
+    degrees: 180            # Full rotation (nadir satellite imagery)
+    flipud: 0.5
+    fliplr: 0.5
+    mosaic: 0.0             # DISABLED — reduces effective resolution at 10m GSD
+    close_mosaic: 0
+    mixup: 0.0              # Not recommended for satellite
+    copy_paste: 0.0         # Only for segmentation tasks in YOLOv8
+    perspective: 0.0        # OFF — satellite is nadir
+    shear: 0.0              # OFF — distorts spatial
+    hsv_h: 0.015            # Conservative — spectral info matters
+    hsv_s: 0.5              # Moderate — seasonal variation
+    hsv_v: 0.3              # Moderate — shadow variation
+    scale: 0.3              # Moderate scale augmentation
+    translate: 0.1
+
+# --- Inference (Stage 4) ---
+inference:
+  min_confidence: 0.3
+  iou_threshold: 0.45
+  cluster_distance_m: 100
+  terrain_filter: true
+  elevation_range: [100, 1500]   # meters
+  slope_max_deg: 35
+
+# --- Dashboard ---
+dashboard:
+  export_formats: ["geojson", "kml", "dashboard_json"]
+  auto_open_browser: false
+
+# --- Training Data Sources ---
+training_data:
+  database_file: "training_sites_database.py"
+  total_sites: 445  # Informational snapshot; derive canonical count from training_sites_database.py
+  countries: ["UAE", "Oman", "Saudi", "Yemen", "Israel", "Jordan", "Bahrain", "Kuwait", "Syria", "Palestine", "Lebanon"]
+  methodology_references:
+    - "Birkenfeld/Khabarova 2026 PLOS ONE — Multi-temporal satellite, 28 stone circles"
+    - "Francis et al. 2023 — Saruq Al-Hadid SAR detection"
+    - "EAMENA project — 200k+ MENA sites, GEE change detection"
+    - "Berganzo-Besga 2021 — 10,527 tumuli detected from small training set"
+
+# --- Historical imagery (CORONA foundation, sub-project 0) ---
+historical:
+  source: "corona"
+  mission_filter: null          # null = all CORONA missions over AOI
+  target_crs: "EPSG:32640"      # UTM 40N — pixel sizes in meters
+  accuracy_target_m: 25         # loose, discovery-first
+  require_rpc: true             # frames without georef info are flagged + skipped in v1
+  min_valid_pct: 0.5            # CORONA nodata borders need a looser gate than Sentinel

@@ -1,0 +1,34 @@
+{
+  "version": "3.0",
+  "canonical_source": "training_sites_database.py",
+  "generated_at": "2026-05-30T09:39:35Z",
+  "total_sites": 482,
+  "country_counts": {
+    "Bahrain": 22,
+    "Israel": 21,
+    "Jordan": 20,
+    "Kuwait": 3,
+    "Lebanon": 3,
+    "Oman": 108,
+    "Palestine": 4,
+    "Saudi": 57,
+    "Syria": 5,
+    "UAE": 218,
+    "Yemen": 21
+  },
+  "category_counts": {
+    "stone_settlement": 216,
+    "terraced_field": 63,
+    "falaj_channel": 32,
+    "burial_cairn": 66,
+    "watchtower": 89,
+    "rock_art_site": 16
+  },
+  "accuracy_counts": {
+    "exact": 3,
+    "high": 301,
+    "low": 4,
+    "moderate": 174
+  },
+  "hajar_aoi_sites": 206
+}

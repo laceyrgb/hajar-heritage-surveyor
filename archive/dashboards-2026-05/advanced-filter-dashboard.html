@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hajar Heritage Surveyor - Advanced Filter Dashboard</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #0a0e17; 
+            color: #d4d4d8;
+            height: 100vh;
+            overflow: hidden;
+        }
+        #map {
+            width: 100%;
+            height: 100vh;
+        }
+        .control-panel {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(10, 14, 23, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            padding: 20px;
+            width: 350px;
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        .panel-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .logo {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #e8a838, #d97706);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+        .title {
+            font-size: 20px;
+            font-weight: 800;
+            color: white;
+            line-height: 1.2;
+        }
+        .subtitle {
+            font-size: 12px;
+            color: #a1a1aa;
+            margin-top: 4px;
+        }
+        .search-box {
+            margin-bottom: 20px;
+        }
+        .search-input {
+            width: 100%;
+            padding: 10px 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: white;
+            font-size: 13px;
+        }
+        .search-input::placeholder {
+            color: #a1a1aa;
+        }
+        .filters {
+            margin-bottom: 20px;
+        }
+        .filter-group {
+            margin-bottom: 16px;
+        }
+        .filter-title {
+            font-size: 12px;
+            color: #a1a1aa;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .filter-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .filter-btn {
+            padding: 6px 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 6px;
+            color: #a1a1aa;
+            font-size: 11px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .filter-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        .filter-btn.active {
+            background: rgba(232, 168, 56, 0.2);
+            border-color: #e8a838;
+            color: #e8a838;
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .stat {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            padding: 12px;
+            text-align: center;
+        }
+        .stat-value {
+            font-size: 24px;
+            font-weight: 800;
+            font-family: monospace;
+            color: white;
+        }
+        .stat-label {
+            font-size: 10px;
+            color: #a1a1aa;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 4px;
+        }
+        .controls {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            z-index: 1000;
+        }
+        .control-btn {
+            background: rgba(10, 14, 23, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 8px;
+            padding: 10px 14px;
+            color: white;
+            font-size: 13px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            backdrop-filter: blur(10px);
+            min-width: 180px;
+        }
+        .control-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        .status {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(10, 14, 23, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 8px;
+            padding: 12px;
+            backdrop-filter: blur(10px);
+            font-size: 12px;
+            color: #a1a1aa;
+        }
+        .status strong {
+            color: #4ade80;
+        }
+        .site-counter {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(10, 14, 23, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 8px;
+            padding: 12px;
+            backdrop-filter: blur(10px);
+            font-size: 14px;
+            color: white;
+            font-weight: bold;
+        }
+        .export-btn {
+            background: rgba(232, 168, 56, 0.2);
+            border: 1px solid #e8a838;
+            color: #e8a838;
+        }
+        .export-btn:hover {
+            background: rgba(232, 168, 56, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div id="map"></div>
+    
+    <div class="control-panel">
+        <div class="panel-header">
+            <div class="logo">🏔️</div>
+            <div>
+                <div class="title">Hajar Heritage Surveyor</div>
+                <div class="subtitle">335 Archaeological Sites • Advanced Filters</div>
+            </div>
+        </div>
+        
+        <div class="search-box">
+            <input type="text" class="search-input" placeholder="Search site names..." id="search-input" onkeyup="searchSites()">
+        </div>
+        
+        <div class="filters">
+            <div class="filter-group">
+                <div class="filter-title">
+                    <span>Site Type</span>
+                    <span style="font-size: 10px; color: #e8a838;" id="type-count">6/6</span>
+                </div>
+                <div class="filter-options" id="category-filters">
+                    <button class="filter-btn active" onclick="toggleFilter('stone_settlement')">🏘️ Stone Settlement</button>
+                    <button class="filter-btn active" onclick="toggleFilter('terraced_field')">🌾 Terraced Field</button>
+                    <button class="filter-btn active" onclick="toggleFilter('falaj_channel')">💧 Falaj Channel</button>
+                    <button class="filter-btn active" onclick="toggleFilter('burial_cairn')">⚰️ Burial Cairn</button>
+                    <button class="filter-btn active" onclick="toggleFilter('watchtower')">🏰 Watchtower</button>
+                    <button class="filter-btn active" onclick="toggleFilter('rock_art_site')">🎨 Rock Art Site</button>
+                </div>
+            </div>
+            
+            <div class="filter-group">
+                <div class="filter-title">
+                    <span>Country</span>
+                    <span style="font-size: 10px; color: #e8a838;" id="country-count">6/6</span>
+                </div>
+                <div class="filter-options" id="country-filters">
+                    <button class="filter-btn active" onclick="toggleCountry('UAE')">🇦🇪 UAE</button>
+                    <button class="filter-btn active" onclick="toggleCountry('Oman')">🇴🇲 Oman</button>
+                    <button class="filter-btn active" onclick="toggleCountry('Saudi')">🇸🇦 Saudi</button>
+                    <button class="filter-btn active" onclick="toggleCountry('Jordan')">🇯🇴 Jordan</button>
+                    <button class="filter-btn active" onclick="toggleCountry('Israel')">🇮🇱 Israel</button>
+                    <button class="filter-btn active" onclick="toggleCountry('Bahrain')">🇧🇭 Bahrain</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-value" id="total-sites">30</div>
+                <div class="stat-label">Total Sites</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value" id="visible-sites">30</div>
+                <div class="stat-label">Visible</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value" id="search-results">0</div>
+                <div class="stat-label">Search Results</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">6</div>
+                <div class="stat-label">Countries</div>
+            </div>
+        </div>
+        
+        <button class="control-btn export-btn" onclick="exportData()" style="width: 100%; margin-top: 10px;">
+            <span>📤</span> Export Filtered Data (CSV)
+        </button>
+    </div>
+    
+    <div class="controls">
+        <button class="control-btn" onclick="zoomToAll()">
+            <span>🔍</span> Zoom to All Sites
+        </button>
+        <button class="control-btn" onclick="showUAE()">
+            <span>🇦🇪</span> Focus on UAE
+        </button>
+        <button class="control-btn" onclick="showOman()">
+            <span>🇴🇲</span> Focus on Oman
+        </button>
+        <button class="control-btn" onclick="toggleSatellite()">
+            <span>🛰️</span> Toggle Satellite
+        </button>
+        <button class="control-btn" onclick="selectAll()">
+            <span>✅</span> Select All Types
+        </button>
+        <button class="control-btn" onclick="clearSearch()">
+            <span>🗑️</span> Clear Search
+        </button>
+    </div>
+    
+    <div class="status">
+        Status: <strong>Online</strong> • Mode: <strong id="filter-mode">All Sites</strong>
+    </div>
+    
+    <div class="site-counter">
+        <span id="visible-count">30</span> / <span id="total-count">30</span> sites visible
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        // Initialize map
+        const map = L.map('map').setView([25.0, 55.0], 6);
+        
+        // Add OpenStreetMap as base layer
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap contributors',
+            maxZoom: 19
+        }).addTo(map);
+        
+        // Add satellite layer (optional)
+        const satelliteLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+            attribution: '© Esri, Maxar, Earthstar Geographics',
+            maxZoom: 19,
+            opacity: 0.7
+        });
+        
+        let satelliteVisible = false;
+        let markers = [];
+        let activeFilters = new Set(['stone_settlement', 'terraced_field', 'falaj_channel', 'burial_cairn', 'watchtower', 'rock_art_site']);
+        let activeCountries = new Set(['UAE', 'Oman', 'Saudi', 'Jordan', 'Israel', 'Bahrain']);
+        let searchQuery = '';
+        
+        // Enhanced site data with more details
+        const sites = [
+            // UAE Sites
+            { id: 1, name: "Wadi Al Helo Main Settlement", lat: 25.0, lng: 56.2, type: "stone_settlement", country: "UAE", period: "Iron Age II", area: "14,500 m²", elevation: 420 },
+            { id: 2, name: "Shimal Burial Cairn Complex", lat: 25.4, lng: 56.2, type: "burial_cairn", country: "UAE", period: "Umm an-Nar", area: "8,500 m²", elevation: 180 },
+            { id: 3, name: "Masafi Falaj System", lat: 25.3, lng: 56.0, type: "falaj_channel", country: "UAE", period: "Iron Age", area: "12,500 m²", elevation: 320 },
+            { id: 4, name: "Dhayah Fort", lat: 25.4, lng: 56.0, type: "watchtower", country: "UAE", period: "18th Century", area: "2,800 m²", elevation: 140 },
+            { id: 5, name: "Wadi Al Helo Petroglyphs", lat: 25.0, lng: 56.2, type: "rock_art_site", country: "UAE", period: "Bronze Age", area: "3,200 m²", elevation: 410 },
+            { id: 6, name: "Wadi Helo Agricultural Terraces", lat: 25.0, lng: 56.2, type: "terraced_field", country: "UAE", period: "Islamic Period", area: "45,000 m²", elevation: 400 },
+            
+            // Oman Sites
+            { id: 7, name: "Bat Archaeological Complex", lat: 23.3, lng: 56.7, type: "stone_settlement", country: "Oman", period: "Bronze Age", area: "85,000 m²", elevation: 380 },
+            { id: 8, name: "Misfat Al Abriyeen Terraces", lat: 23.2, lng: 57.4, type: "terraced_field", country: "Oman", period: "Medieval", area: "45,000 m²", elevation: 1020 },
+            { id: 9, name: "Al-Ayn Beehive Tombs", lat: 23.2, lng: 56.9, type: "burial_cairn", country: "Oman", period: "Bronze Age", area: "12,000 m²", elevation: 420 },
+            { id: 10, name: "Nizwa Fort", lat: 22.9, lng: 57.5, type: "watchtower", country: "Oman", period: "17th Century", area: "15,000 m²", elevation: 520 },
+            { id: 11, name: "Wadi Damm Petroglyphs", lat: 23.2, lng: 56.9, type: "rock_art_site", country: "Oman", period: "Neolithic", area: "5,600 m²", elevation: 380 },
+            { id: 12, name: "Falaj Daris System", lat: 23.2, lng: 57.4, type: "falaj_channel", country: "Oman", period: "Pre-Islamic", area: "28,000 m²", elevation: 510 },
+            
+            // Saudi Arabia Sites
+            { id: 13, name: "AlUla Stone Circles", lat: 26.6, lng: 37.9, type: "stone_settlement", country: "Saudi", period: "Neolithic", area: "3,200 m²", elevation: 780 },
+            { id: 14, name: "

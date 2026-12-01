@@ -1,0 +1,48 @@
+# Citation File Format — https://citation-file-format.github.io/
+# Auto-detected by GitHub (shows a "Cite this repository" button on the
+# repo page) and by Zenodo / Software Heritage / Google Scholar.
+#
+# Author attribution uses the `laceyrgb` handle by choice (pseudonymous),
+# with a persistent ORCID for academic citation. If you mint a DOI via Zenodo,
+# add `doi:` and `version:` lines and set `version` per release.
+
+cff-version: 1.2.0
+title: "Hajar Heritage Surveyor"
+abstract: >-
+  Remote-sensing archaeology pipeline for the UAE Al Hajar Mountains.
+  Detects candidate settlements, terraced fields, falaj channels, burial
+  cairns, watchtowers, and rock-art sites from Sentinel-1/2 satellite
+  imagery using YOLOv8, with mandatory human review of every detection
+  before export. Includes an active-learning loop that folds reviewed
+  detections back into training data.
+message: "If you use this software, please cite it as below."
+type: software
+license: MIT
+repository-code: "https://github.com/laceyrgb/hajar-heritage-surveyor"
+url: "https://github.com/laceyrgb/hajar-heritage-surveyor"
+keywords:
+  - remote-sensing
+  - archaeology
+  - satellite-imagery
+  - yolov8
+  - object-detection
+  - earth-engine
+  - sentinel-2
+  - sentinel-1
+  - active-learning
+  - human-in-the-loop
+  - cultural-heritage
+  - uae
+  - oman
+  - al-hajar-mountains
+
+# Pseudonymous attribution by choice: handle + ORCID, no real name in the
+# public repo. CFF entity form so the handle is the author name.
+authors:
+  - name: "laceyrgb"
+    orcid: "https://orcid.org/0009-0008-8018-5645"
+
+# Once you cut a tagged release:
+# version: "1.0.0"
+# date-released: "2026-XX-XX"
+# doi: "10.5281/zenodo.XXXXXXX"   # set after Zenodo deposit

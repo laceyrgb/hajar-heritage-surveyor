@@ -1,0 +1,79 @@
+# Hajar Heritage Surveyor — .gitignore
+
+# Environment & secrets
+.env
+*.key
+
+# Data (large files — use Google Drive or DVC)
+data/
+tiles/
+chips/
+yolo_dataset/
+detections/
+runs/
+
+# Cycle workspace artifacts (imagery, chips, datasets, inference — large binaries)
+ops/cycles/*/imagery/
+ops/cycles/*/chips/
+ops/cycles/*/dataset/
+ops/cycles/*/inference/
+
+# Model weights (download fresh or pull from release)
+*.pt
+
+# Large external data downloads (gazetteers, datasets — regenerate via scripts)
+data_research/external_sources/*.csv
+data_research/external_sources/*.kmz
+data_research/external_sources/*.gz
+data_research/*.json
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+.eggs/
+.venv/
+.pytest_cache/
+
+# Validator-generated reports
+georef_validation_report.json
+georef_validation_plan.json
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# IDE
+.vscode/
+.idea/
+*.code-workspace
+.env.*
+node_modules/
+web/dist/
+web/node_modules/
+.next/
+.turbo/
+coverage/
+*.db
+*.sqlite
+*.sqlite3
+data/tile_archive/
+
+# Candidate chips are cropped from commercial provider tiles (Google/Esri) —
+# generated locally for review, NOT redistributed (provider ToS). Regenerate
+# with scripts/generate_candidate_chips.py.
+web/public/candidate_chips/
+
+# Local env (keys for refine-server / research imagery layers)
+web/.env.local
+# ...but keep the committed example (no secrets)
+!web/.env.local.example
+ops/cycles/*/review/reviewed_only.json

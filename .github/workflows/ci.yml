@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: [main]
+
+# Don't pile up duplicate runs on a fast-pushing branch.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # ----------------------------------------------------------------------
+  # Compile every .py file. Catches syntax errors without installing the
+  # full geospatial+ML stack (which is hundreds of MB and not what most
+  # PRs need to verify).
+  # ----------------------------------------------------------------------
+  compile:
+    name: Compile-check all Python sources
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: py_compile every tracked .py file
+        run: |
+          mapfile -d '' FILES < <(git ls-files -z '*.py')
+          python -m py_compile "${FILES[@]}"
+
+  # ----------------------------------------------------------------------
+  # Run the pytest suite. The tests only depend on pytest itself —
+  # review_ingest.py and georef.py have no third-party imports for the
+  # paths the tests exercise. If a test ever does need rasterio/affine,
+  # install them here.
+  # ----------------------------------------------------------------------
+  test:
+    name: pytest
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install minimal test deps
+        run: pip install pytest
+      - name: Run tests
+        run: pytest tests/ -v
+
+  # ----------------------------------------------------------------------
+  # Sanity-check the georef helpers + the validator's static checks. We
+  # install `affine` so the synthetic round-trip can run; we deliberately
+  # skip the real chip/known-site checks because they require a populated
+  # ./data/chips/, which CI doesn't have.
+  # ----------------------------------------------------------------------
+  georef-helpers:
+    name: georef helper sanity
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install affine
+        run: pip install affine
+      - name: Run validator (helper section runs; chip/site sections cleanly skip)
+        run: python validate-georeferencing.py

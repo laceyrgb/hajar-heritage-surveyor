@@ -1,0 +1,12 @@
+{
+ "bounds": {
+  "west": 56.0,
+  "east": 56.5,
+  "south": 25.8,
+  "north": 26.2
+ },
+ "min": 0.0,
+ "max": 1.0,
+ "label": "redacted",
+ "_comment_render": "viridis: dark=low, yellow=high P(site). Generated from data/rf_surface/probability_surface_v7.tif."
+}

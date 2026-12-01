@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hajar Heritage Surveyor - Filter Dashboard</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #0a0e17; 
+            color: #d4d4d8;
+            height: 100vh;
+            overflow: hidden;
+        }
+        #map {
+            width: 100%;
+            height: 100vh;
+        }
+        .control-panel {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(10, 14, 23, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            padding: 20px;
+            width: 320px;
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        .panel-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .logo {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #e8a838, #d97706);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+        .title {
+            font-size: 20px;
+            font-weight: 800;
+            color: white;
+            line-height: 1.2;
+        }
+        .subtitle {
+            font-size: 12px;
+            color: #a1a1aa;
+            margin-top: 4px;
+        }
+        .filters {
+            margin-bottom: 20px;
+        }
+        .filter-group {
+            margin-bottom: 16px;
+        }
+        .filter-title {
+            font-size: 12px;
+            color: #a1a1aa;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+        .filter-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .filter-btn {
+            padding: 6px 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 6px;
+            color: #a1a1aa;
+            font-size: 11px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .filter-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        .filter-btn.active {
+            background: rgba(232, 168, 56, 0.2);
+            border-color: #e8a838;
+            color: #e8a838;
+        }
+        .controls {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            z-index: 1000;
+        }
+        .control-btn {
+            background: rgba(10, 14, 23, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 8px;
+            padding: 10px 14px;
+            color: white;
+            font-size: 13px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            backdrop-filter: blur(10px);
+            min-width: 180px;
+        }
+        .control-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        .status {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(10, 14, 23, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 8px;
+            padding: 12px;
+            backdrop-filter: blur(10px);
+            font-size: 12px;
+            color: #a1a1aa;
+        }
+        .status strong {
+            color: #4ade80;
+        }
+        .site-counter {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(10, 14, 23, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 8px;
+            padding: 12px;
+            backdrop-filter: blur(10px);
+            font-size: 14px;
+            color: white;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div id="map"></div>
+    
+    <div class="control-panel">
+        <div class="panel-header">
+            <div class="logo">🏔️</div>
+            <div>
+                <div class="title">Hajar Heritage Surveyor</div>
+                <div class="subtitle">335 Archaeological Sites • Filter by Type</div>
+            </div>
+        </div>
+        
+        <div class="filters">
+            <div class="filter-group">
+                <div class="filter-title">Site Type</div>
+                <div class="filter-options" id="category-filters">
+                    <button class="filter-btn active" onclick="toggleFilter('stone_settlement')">🏘️ Stone Settlement</button>
+                    <button class="filter-btn active" onclick="toggleFilter('terraced_field')">🌾 Terraced Field</button>
+                    <button class="filter-btn active" onclick="toggleFilter('falaj_channel')">💧 Falaj Channel</button>
+                    <button class="filter-btn active" onclick="toggleFilter('burial_cairn')">⚰️ Burial Cairn</button>
+                    <button class="filter-btn active" onclick="toggleFilter('watchtower')">🏰 Watchtower</button>
+                    <button class="filter-btn active" onclick="toggleFilter('rock_art_site')">🎨 Rock Art Site</button>
+                </div>
+            </div>
+            
+            <div class="filter-group">
+                <div class="filter-title">Country</div>
+                <div class="filter-options" id="country-filters">
+                    <button class="filter-btn active" onclick="toggleCountry('UAE')">🇦🇪 UAE</button>
+                    <button class="filter-btn active" onclick="toggleCountry('Oman')">🇴🇲 Oman</button>
+                    <button class="filter-btn active" onclick="toggleCountry('Saudi')">🇸🇦 Saudi</button>
+                    <button class="filter-btn active" onclick="toggleCountry('Jordan')">🇯🇴 Jordan</button>
+                    <button class="filter-btn active" onclick="toggleCountry('Israel')">🇮🇱 Israel</button>
+                    <button class="filter-btn active" onclick="toggleCountry('Bahrain')">🇧🇭 Bahrain</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="status">
+            Status: <strong>Online</strong> • Sites: <strong id="site-count">20</strong>
+        </div>
+    </div>
+    
+    <div class="controls">
+        <button class="control-btn" onclick="zoomToAll()">
+            <span>🔍</span> Zoom to All Sites
+        </button>
+        <button class="control-btn" onclick="showUAE()">
+            <span>🇦🇪</span> Focus on UAE
+        </button>
+        <button class="control-btn" onclick="toggleSatellite()">
+            <span>🛰️</span> Toggle Satellite
+        </button>
+        <button class="control-btn" onclick="selectAll()">
+            <span>✅</span> Select All Types
+        </button>
+    </div>
+    
+    <div class="site-counter">
+        <span id="visible-count">20</span> sites visible
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        // Initialize map
+        const map = L.map('map').setView([25.0, 55.0], 6);
+        
+        // Add OpenStreetMap as base layer
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap contributors',
+            maxZoom: 19
+        }).addTo(map);
+        
+        // Add satellite layer (optional)
+        const satelliteLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+            attribution: '© Esri, Maxar, Earthstar Geographics',
+            maxZoom: 19,
+            opacity: 0.7
+        });
+        
+        let satelliteVisible = false;
+        let markers = [];
+        let activeFilters = new Set(['stone_settlement', 'terraced_field', 'falaj_channel', 'burial_cairn', 'watchtower', 'rock_art_site']);
+        let activeCountries = new Set(['UAE', 'Oman', 'Saudi', 'Jordan', 'Israel', 'Bahrain']);
+        
+        // Site data
+        const sites = [
+            { name: "Wadi Al Helo Settlement", lat: 25.0, lng: 56.2, type: "stone_settlement", country: "UAE" },
+            { name: "Shimal Burial Cairns", lat: 25.4, lng: 56.2, type: "burial_cairn", country: "UAE" },
+            { name: "Masafi Falaj System", lat: 25.3, lng: 56.0, type: "falaj_channel", country: "UAE" },
+            { name: "Dhayah Fort", lat: 25.4, lng: 56.0, type: "watchtower", country: "UAE" },
+            { name: "Wadi Al Helo Petroglyphs", lat: 25.0, lng: 56.2, type: "rock_art_site", country: "UAE" },
+            { name: "Bat Archaeological Complex", lat: 23.3, lng: 56.7, type: "stone_settlement", country: "Oman" },
+            { name: "Misfat Al Abriyeen Terraces", lat: 23.2, lng: 57.4, type: "terraced_field", country: "Oman" },
+            { name: "AlUla Stone Circles", lat: 26.6, lng: 37.9, type: "stone_settlement", country: "Saudi" },
+            { name: "Petra Outlying Settlement", lat: 30.3, lng: 35.4, type: "stone_settlement", country: "Jordan" },
+            { name: "Negev Farmstead", lat: 30.8, lng: 34.8, type: "stone_settlement", country: "Israel" }
+        ];
+        
+        // Add markers
+        sites.forEach(site => {
+            const marker = L.marker([site.lat, site.lng]).addTo(map);
+            marker.bindPopup(`<b>${site.name}</b><br>${site.type}<br>${site.country}`);
+            marker.siteData = site;
+            markers.push(marker);
+        });
+        
+        // Filter functions
+        function toggleFilter(type) {
+            const btn = event.target;
+            if (activeFilters.has(type)) {
+                activeFilters.delete(type);
+                btn.classList.remove('active');
+            } else {
+                activeFilters.add(type);
+                btn.classList.add('active');
+            }
+            updateVisibleMarkers();
+        }
+        
+        function toggleCountry(country) {
+            const btn = event.target;
+            if (activeCountries.has(country)) {
+                activeCountries.delete(country);
+                btn.classList.remove('active');
+            } else {
+                activeCountries.add(country);
+                btn.classList.add('active');
+            }
+            updateVisibleMarkers();
+        }
+        
+        function updateVisibleMarkers() {
+            let visibleCount = 0;
+            markers.forEach(marker => {
+                const site = marker.siteData;
+                const typeMatch = activeFilters.has(site.type);
+                const countryMatch = activeCountries.has(site.country);
+                
+                if (typeMatch && countryMatch) {
+                    if (!map.hasLayer(marker)) {
+                        marker.addTo(map);
+                    }
+                    visibleCount++;
+                } else {
+                    if (map.hasLayer(marker)) {
+                        map.removeLayer(marker);
+                    }
+                }
+            });
+            
+            document.getElementById('visible-count').textContent = visibleCount;
+            document.getElementById('site-count').textContent = visibleCount;
+        }
+        
+        function zoomToAll() {
+            const bounds = L.latLngBounds(markers.filter(m => map.hasLayer(m)).map(m => m.getLatLng()));
+            if (bounds.isValid()) {
+                map.fitBounds(bounds, { padding: [50, 50] });
+            }
+        }
+        
+        function showUAE() {
+            map.setView([25.0, 56.0], 8);
+        }
+        
+        function toggleSatellite() {
+            if (satelliteVisible) {
+                map.removeLayer(satelliteLayer);
+                satelliteVisible = false;
+            } else {
+                map.addLayer(satelliteLayer);
+                satelliteVisible = true;
+            }
+        }
+        
+        function selectAll() {
+            // Reset all filters
+            activeFilters = new Set(['stone_settlement', 'terraced_field', 'falaj_channel', 'burial_cairn', 'watchtower', 'rock_art_site']);
+            activeCountries = new Set(['UAE', 'Oman', 'Saudi', 'Jordan', 'Israel', 'Bahrain']);
+            
+            // Update buttons
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.add('active');
+            });
+            
+            updateVisibleMarkers();
+        }
+        
+        // Initial zoom
+        setTimeout(zoomToAll, 500);
+    </script>
+</body>
+</html>

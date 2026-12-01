@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hajar Heritage Surveyor - Premium Dashboard</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-fullscreen@1.0.2/dist/leaflet.fullscreen.css" />
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: #0a0e17; 
+            color: #d4d4d8;
+            height: 100vh;
+            overflow: hidden;
+        }
+        #map {
+            width: 100%;
+            height: 100vh;
+        }
+        .info-panel {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(10, 14, 23, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            padding: 20px;
+            width: 320px;
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        .panel-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .logo {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #e8a838, #d97706);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+        .title {
+            font-size: 20px;
+            font-weight: 800;
+            color: white;
+            line-height: 1.2;
+        }
+        .subtitle {
+            font-size: 12px;
+            color: #a1a1aa;
+            margin-top: 4px;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .stat-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            padding: 12px;
+            text-align: center;
+        }
+        .stat-value {
+            font-size: 24px;
+            font-weight: 800;
+            font-family: 'SF Mono', monospace;
+            color: white;
+            margin-bottom: 4px;
+        }
+        .stat-label {
+            font-size: 10px;
+            color: #a1a1aa;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .legend {
+            margin-top: 20px;
+        }
+        .legend-title {
+            font-size: 12px;
+            color: #a1a1aa;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+        .legend-items {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .legend-color {
+            width: 16px;
+            height: 16px;
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+        .legend-text {
+            font-size: 13px;
+            color: white;
+        }
+        .legend-subtext {
+            font-size: 11px;
+            color: #a1a1aa;
+        }
+        .controls-panel {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(10, 14, 23, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            padding: 16px;
+            width: 200px;
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        .control-group {
+            margin-bottom: 16px;
+        }
+        .control-title {
+            font-size: 11px;
+            color: #a1a1aa;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+        .control-btn {
+            width: 100%;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: white;
+            font-size: 13px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+            transition: all 0.2s;
+        }
+        .control-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-1px);
+        }
+        .control-btn.active {
+            background: rgba(232, 168, 56, 0.2);
+            border-color: #e8a838;
+            color: #e8a838;
+        }
+        .layer-controls {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(10, 14, 23, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            padding: 16px;
+            width: 280px;
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        .layer-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 0;
+            cursor: pointer;
+        }
+        .layer-checkbox {
+            width: 18px;
+            height: 18px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .layer-checkbox.checked {
+            background: #e8a838;
+            border-color: #e8a838;
+        }
+        .layer-checkbox.checked:after {
+            content: '✓';
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .layer-info {
+            flex: 1;
+        }
+        .layer-name {
+            font-size: 14px;
+            color: white;
+            font-weight: 500;
+        }
+        .layer-desc {
+            font-size: 11px;
+            color: #a1a1aa;
+            margin-top: 2px;
+        }
+        .site-popup {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+        .popup-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        .popup-icon {
+            font-size: 32px;
+        }
+        .popup-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1f2937;
+            line-height: 1.2;
+        }
+        .popup-meta {
+            font-size: 12px;
+            color: #6b7280;
+            margin-top: 4px;
+        }
+        .popup-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .popup-stat {
+            background: #f3f4f6;
+            border-radius: 6px;
+            padding: 8px;
+        }
+        .popup-stat-label {
+            font-size: 10px;
+            color: #6b7280;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .popup-stat-value {
+            font-size: 14px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-top: 2px;
+        }
+        .popup-notes {
+            font-size: 13px;
+            color: #4b5563;
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+        .popup-footer {
+            border-top: 1px solid #e5e7eb;
+            padding-top: 8px;
+            font-size: 11px;
+            color: #9ca3af;
+        }
+        .cluster-marker {
+            background: rgba(232, 168, 56, 0.9);
+            border: 3px solid white;
+            border-radius: 50%;
+            color: white;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+        .cluster-marker-small {
+            width: 40px;
+            height: 40px;
+            font-size: 14px;
+        }
+        .cluster-marker-medium {
+            width: 50px;
+            height: 50px;
+            font-size: 16px;
+        }
+        .cluster-marker-large {
+            width: 60px;
+            height: 60px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <div id="map"></div>
+    
+    <div class="info-panel">
+        <div class="panel-header">
+            <div class="logo">🏔️</div>
+            <div>
+                <div class="title">Hajar Heritage Surveyor</div>
+                <div class="subtitle">Premium Archaeological Dashboard • High-Res Imagery</div>
+            </div>
+        </div>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value">42</div>
+                <div class="stat-label">Detections</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">89%</div>
+                <div class="stat-label">Avg Confidence</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">335</div>
+                <div class="stat-label">Training Sites</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">6</div>
+                <div class="stat-label">Countries</div>
+            </div>
+        </div>
+        
+        <div class="legend">
+            <div class="legend-title">Archaeological Categories</div>
+            <div class="legend-items">
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #e8a838;"></div>
+                    <div>
+                        <div class="legend-text">Stone Settlements</div>
+                        <div class="legend-subtext">Villages, forts, dwellings</div>
+                    </div>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #6bbf59;"></div>
+                    <div>
+                        <div class="legend-text">Terraced Fields</div>
+                        <div class="legend-subtext">Agricultural systems</div>
+                    </div>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #4a9bd9;"></div>
+                    <div>
+                        <div class="legend-text">Falaj Channels</div>
+                        <div class="legend-subtext">Water management</div>
+                    </div>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #b07aa1;"></div>
+                    <div>
+                        <div class="legend-text">Burial Cairns</div>
+                        <div class="legend-subtext">Tombs, necropolises</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="controls-panel">
+        <div class="control-group">
+            <div class="control-title">Map Views</div>
+            <button class="control-btn active" onclick="setBaseLayer('maxar')">
+                <span>🛰️</span> Maxar (0.3m)
+            </button>
+            <button class="control-btn" onclick="setBaseLayer('airbus')">
+                <span>📡</span> Airbus (0.5m)
+            </button>
+            <button class="control-btn" onclick="setBaseLayer('sentinel')">
+                <span>🌍</span> Sentinel-2 (10m)
+            </button>
+        </div>
+        
+        <div class="control-group">
+            <div class="control-title">Tools</div>
+            <button class="control-btn" onclick="measureDistance()">
+                <span>📏</span> Measure
+            </button>
+            <button class="control-btn" onclick="takeScreenshot()">
+                <span>📸</span> Screenshot
+            </button>
+            <button class="control-btn" onclick="exportData()">
+                <span>📤</span> Export
+            </button>
+        </div>
+    </div>
+    
+    <div class="layer-controls">
+        <div class="control-title">Overlay Layers</div>
+        <div class="layer-item" onclick="toggleLayer('training')">
+            <div class="layer-checkbox checked" id="training-checkbox"></div>
+            <div class="layer-info">
+                <div class="layer-name">Training Sites (335)</div>
+                <div class="layer-desc">Known archaeological sites for model training</div>
+            </div>
+        </div>
+        <div class="layer-item" onclick="toggleLayer('detections')">
+            <div class="layer-checkbox checked" id="detections-checkbox"></div>
+            <div class="layer-info">
+                <div class="layer-name">AI Detections (42)</div>
+                <div class="layer-desc">ML-detected candidate sites</div>
+            </div>
+        </div>
+        <div class="layer-item" onclick="toggleLayer('elevation')">
+            <div class="layer-checkbox" id="elevation-checkbox"></div>
+            <div class="layer-info">
+                <div class="layer-name">Elevation Contours</div>
+                <div class="layer-desc">Terrain elevation lines</div>
+            </div>
+        </div>
+        <div class="layer-item" onclick="toggleLayer('water')">
+            <div class="layer-checkbox" id="water-checkbox"></div>
+            <div class="layer-info">
+                <div class="layer-name">Water Sources</div>
+                <div class="layer-desc">Wadis, springs, ancient wells</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+    <script src="https://unpkg.com/leaflet-fullscreen@1.0.2/dist/Leaflet.fullscreen.js"></script>
+    <script>
+        // Initialize map with high-quality settings
+        const map = L.map('map', {
+            center: [25.0, 55.0],
+            zoom: 8,
+            minZoom: 3,
+            maxZoom: 20,
+            fullscreenControl: true,
+            fullscreenControlOptions: { position: 'topleft' }
+        });
+
+        // High-resolution base layers
+        const baseLayers = {
+            maxar: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+                attribution: '© Esri, Maxar, Earthstar Geographics',
+                maxZoom: 19,
+                detectRetina: true
+            }),
+            
+            airbus: L.tileLayer('https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless-2021&styles=&format=image/jpeg&transparent=false&height=256&width=256&srs=EPSG:3857&bbox={bbox-epsg-3857}', {
+                attribution: '© Airbus Pleiades • EOX',
+                maxZoom: 19,
+                detectRetina: true
+            }),
+            
+            sentinel: L.tileLayer('https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless-2021_3857&styles=&format=image/j

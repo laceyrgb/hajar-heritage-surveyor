@@ -1,0 +1,79 @@
+name: Submit New Known Site
+description: Add a documented archaeological site to the training database
+title: "[site] "
+labels: ["contribution", "training-data"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this template to contribute a documented archaeological site to the
+        training database. These become positive labels for the next model retrain.
+
+        Need multiple sites? Attach a CSV or GeoJSON to the description.
+
+  - type: input
+    id: site_name
+    attributes:
+      label: Site name
+      placeholder: "e.g. Wadi Al Helo Main Settlement HLO1"
+    validations:
+      required: true
+
+  - type: input
+    id: latitude
+    attributes:
+      label: Latitude (decimal degrees)
+      placeholder: "25.853017"
+    validations:
+      required: true
+
+  - type: input
+    id: longitude
+    attributes:
+      label: Longitude (decimal degrees)
+      placeholder: "56.190729"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - stone_settlement
+        - terraced_field
+        - falaj_channel
+        - burial_cairn
+        - watchtower
+        - rock_art_site
+        - other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: accuracy
+    attributes:
+      label: Coordinate accuracy
+      options:
+        - exact (GPS verified on-site)
+        - high (clear visible feature on satellite)
+        - moderate (approximate from publication)
+        - low (general area only)
+    validations:
+      required: true
+
+  - type: input
+    id: source
+    attributes:
+      label: Source / reference
+      placeholder: "e.g. de Cardi 1985, EAMENA database ID 12345, personal field survey 2024-03"
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      placeholder: "Period, dimensions, associated features, condition, threats..."
+    validations:
+      required: false

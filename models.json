@@ -1,0 +1,325 @@
+{
+ "schema_version": 1,
+ "models": [
+  {
+   "family": "rf-surface",
+   "version": "5",
+   "name": "redacted",
+   "type": "Random Forest (per-pixel P(site))",
+   "parent": null,
+   "role": "landscape prospection prior — narrows WHERE to look (30-60m)",
+   "training_data": "rak_survey, 1075 points",
+   "features": [
+    "Sentinel-2 bands",
+    "NDVI",
+    "BSI",
+    "SRTM elevation/slope/aspect"
+   ],
+   "metrics": {
+    "oob_accuracy": 0.88,
+    "oob_error": 0.12
+   },
+   "artifacts": [
+    "data/rf_surface/v5_backup/"
+   ],
+   "strengths": [
+    "large training set (1075 pts)",
+    "first stable surface"
+   ],
+   "weaknesses": [
+    "uncalibrated",
+    "no spatial-CV",
+    "EMIT bands hurt spatial-CV"
+   ],
+   "tradeoffs": "more data than v6 but noisier labels; superseded by v6/v7",
+   "status": "superseded",
+   "date": "2026-05"
+  },
+  {
+   "family": "rf-surface",
+   "version": "6",
+   "name": "redacted",
+   "type": "Random Forest (per-pixel P(site))",
+   "parent": "5",
+   "role": "landscape prospection prior (30-60m)",
+   "training_data": "rak_survey_ext, 458 points (cleaned)",
+   "features": [
+    "Sentinel-2 bands",
+    "NDVI",
+    "BSI",
+    "SRTM elevation/slope/aspect"
+   ],
+   "metrics": {
+    "oob_accuracy": 0.886,
+    "oob_error": 0.1135
+   },
+   "artifacts": [
+    "data/rf_surface/v6_backup/"
+   ],
+   "strengths": [
+    "cleaner labels than v5",
+    "slightly higher OOB"
+   ],
+   "weaknesses": [
+    "fewer points",
+    "still uncalibrated"
+   ],
+   "tradeoffs": "quality-over-quantity labels vs v5; superseded by v7 calibration",
+   "status": "superseded",
+   "date": "2026-05"
+  },
+  {
+   "family": "rf-surface",
+   "version": "7",
+   "name": "redacted",
+   "type": "Gradient Boosting + isotonic calibration",
+   "parent": "6",
+   "role": "landscape prospection prior (30-60m); default dashboard heatmap",
+   "training_data": "cycle-003 table, 458 points (same as v6)",
+   "features": [
+    "Sentinel-2 bands",
+    "NDVI",
+    "BSI",
+    "SRTM terrain",
+    "EMIT bands DROPPED"
+   ],
+   "metrics": {
+    "roc_auc": 0.835,
+    "pr_auc": 0.741,
+    "brier": 0.162
+   },
+   "artifacts": [
+    "data/rf_surface/probability_surface_v7.tif",
+    "data/rf_surface/candidate_mask_v7.tif",
+    "V7_READY.md"
+   ],
+   "strengths": [
+    "best ROC/PR of the line (+0.064 ROC vs original)",
+    "calibrated (Brier halved)",
+    "spatial declustering",
+    "expert up-weight x1.5",
+    "no new data needed"
+   ],
+   "weaknesses": [
+    "landscape-scale only — blind to individual buildings",
+    "458-point ceiling"
+   ],
+   "tradeoffs": "calibration + feature hygiene over raw accuracy; current best RF",
+   "status": "active",
+   "date": "2026-05"
+  },
+  {
+   "family": "yolo-detect",
+   "version": "1-3",
+   "name": "redacted",
+   "type": "YOLOv8 object detector on S2/basemap chips",
+   "parent": null,
+   "role": "supervised structure detection from chips",
+   "training_data": "bootstrapped labels from sites DB (weak)",
+   "features": [
+    "512px image chips"
+   ],
+   "metrics": {
+    "best_mAP50": 0.125,
+    "best_run": "v1_balanced",
+    "most_runs_mAP50": "~0.00"
+   },
+   "artifacts": [
+    "runs/detect/",
+    "runs/detect/runs/detect/*/results.csv"
+   ],
+   "strengths": [
+    "end-to-end if labels existed"
+   ],
+   "weaknesses": [
+    "never learned (mAP50 ~0 on most runs, best 0.125)",
+    "no real labels — bootstrapped weak supervision",
+    "S2 resolution too coarse for 5-6m houses"
+   ],
+   "tradeoffs": "DEAD END at current label volume — documents that supervised detection needs real labels first",
+   "status": "abandoned",
+   "date": "2026-05"
+  },
+  {
+   "family": "tile-classifier",
+   "version": "2-3",
+   "name": "redacted",
+   "type": "CNN tile classifier",
+   "parent": null,
+   "role": "classify tiles as site / non-site",
+   "training_data": "not recorded in repo",
+   "features": [
+    "image tiles"
+   ],
+   "metrics": {},
+   "artifacts": [
+    "runs/classifier_v2/best.pt",
+    "runs/classifier_v3_seasonal/best.pt"
+   ],
+   "strengths": [
+    "v3 adds seasonal channel"
+   ],
+   "weaknesses": [
+    "metrics not recorded — provenance gap",
+    "weights only, no eval card"
+   ],
+   "tradeoffs": "needs an eval pass to be trustworthy; recorded here so it is not forgotten",
+   "status": "unverified",
+   "date": "2026-05"
+  },
+  {
+   "family": "house-detector",
+   "version": "closed-contour",
+   "name": "redacted",
+   "type": "classical CV (edge -> contour -> minAreaRect -> metric filter)",
+   "parent": null,
+   "role": "high-res (z20) rectangular-foundation detection",
+   "training_data": "none (rule-based)",
+   "features": [
+    "z20 RGB tiles"
+   ],
+   "metrics": {
+    "synthetic": "7/7 pass",
+    "real_imagery": "0 detections"
+   },
+   "artifacts": [
+    "house_detect.py:detect_rectangles"
+   ],
+   "strengths": [
+    "interpretable",
+    "no labels",
+    "clean on crisp synthetic rectangles"
+   ],
+   "weaknesses": [
+    "0 detections on real broken/eroded walls — Canny fragments never close into a contour"
+   ],
+   "tradeoffs": "INSUFFICIENT on real imagery; kept as fast path for crisp foundations only",
+   "status": "superseded-by-segment",
+   "date": "2026-05-30"
+  },
+  {
+   "family": "house-detector",
+   "version": "segment",
+   "name": "redacted",
+   "type": "classical CV (Hough segments -> merge -> rectangle assembly + circle veto)",
+   "parent": "closed-contour",
+   "role": "high-res (z20) rectangular-foundation detection",
+   "training_data": "none (rule-based)",
+   "features": [
+    "z20 RGB tiles"
+   ],
+   "metrics": {
+    "synthetic": "16/16 pass",
+    "uae_desert_FP": "~0",
+    "uae_candidates_fired": "19/150",
+    "musandam_mountain": "19892 dets / ~3180 per km2 (catastrophic over-fire)"
+   },
+   "artifacts": [
+    "house_detect.py:detect_rectangles_segments",
+    "tests/test_house_detect.py"
+   ],
+   "strengths": [
+    "recovers broken/eroded walls closed-contour misses",
+    "~0 FP on flat desert",
+    "interpretable, no labels",
+    "~0.4s/window"
+   ],
+   "weaknesses": [
+    "CATASTROPHIC over-fire on high-texture mountain terrain (rock ledges + terrace risers satisfy the geometry)",
+    "geometry alone cannot separate foundation from natural linework",
+    "no precision on rugged terrain without a context prior"
+   ],
+   "tradeoffs": "needs the water-prior gate to be usable on mountain terrain; geometry has hit its ceiling there",
+   "status": "needs-gating",
+   "date": "2026-06-01"
+  },
+  {
+   "family": "fusion",
+   "version": "0.1",
+   "name": "redacted",
+   "type": "rule-based fusion of typed detections + prior layers",
+   "parent": null,
+   "forked_from": "integrating layer over house-detector + water-prior + rf-surface (combines their outputs; not a continuation of any single line)",
+   "role": "combine typed detector geometry + priors into one provenance-tracked, confidence-ranked candidate set",
+   "training_data": "none (heuristic weights); validated vs 74 known sites + scree FPs",
+   "features": [
+    "geometry_score",
+    "geom_type",
+    "terrain_suit gate",
+    "drainage agreement",
+    "rf_psite agreement"
+   ],
+   "metrics": {
+    "fused_auc": 0.704,
+    "best_single_member_auc": 0.775,
+    "beats_best_member": false
+   },
+   "artifacts": [
+    "fusion.py",
+    "tests/test_fusion.py",
+    "docs/superpowers/specs/2026-06-01-multimodel-fusion-design.md"
+   ],
+   "strengths": [
+    "machinery sound: provenance, terrain gating, agreement bonus, ranking all work (7/7 tests)",
+    "candidates record WHICH models concurred",
+    "built to accept future tomb/terrace/falaj detectors"
+   ],
+   "weaknesses": [
+    "does NOT yet beat its best single member (0.704 vs terrain_suit 0.775)",
+    "REPRODUCED THE ENSEMBLE TRAP: including anti-productive drainage as a positive corroborator dragged AUC down",
+    "geometry dimension is constant/saturated (house-detector score has no useful gradient), so fusion has no independent 2nd signal to combine",
+    "heuristic uncalibrated weights"
+   ],
+   "tradeoffs": "fusion cannot add information its members lack; it earns its place only once members are individually productive AND independent. The recurring blocker remains a discriminative confirmation signal (labels). Machinery kept for when better members exist.",
+   "status": "machinery-validated; not-yet-additive-on-this-terrain",
+   "date": "2026-06-01"
+  },
+  {
+   "family": "water-prior",
+   "version": "0.1",
+   "name": "redacted",
+   "type": "rule-based composite (DEM hydrology + terrain)",
+   "parent": null,
+   "forked_from": "rf-surface (reuses SRTM/terrain inputs but predicts village-likelihood and GATES the house detector, rather than continuing the RF site-probability v-series)",
+   "role": "standalone ~20-30m prior that gates the geometric house detector (suppresses bare-scree false positives)",
+   "training_data": "unsupervised layers; validated vs 74 known settlements + 19892 scree FPs (Musandam DEM)",
+   "features": [
+    "drainage_distance",
+    "twi",
+    "terrain_suitability",
+    "slope",
+    "elevation"
+   ],
+   "metrics": {
+    "gate_scree_removed": 0.7,
+    "gate_site_kept": 0.89,
+    "gated_density_per_km2": "3183->948",
+    "terrain_suit_auc": 0.775,
+    "slope_auc": 0.741,
+    "twi_auc": 0.674,
+    "drainage_auc": 0.417
+   },
+   "artifacts": [
+    "water_prior.py",
+    "tests/test_water_prior.py",
+    "docs/superpowers/specs/2026-06-01-village-likelihood-water-prior-design.md"
+   ],
+   "strengths": [
+    "offline (no GEE/VPN) — runs on cached SRTM",
+    "gating today's sweep removes 70% of detections (incl. ALL of the worst scree cluster) while keeping 89% of known sites",
+    "interpretable; ablation-validated",
+    "9/9 synthetic-DEM tests"
+   ],
+   "weaknesses": [
+    "coarse (~30m): village-scale zones, not individual houses",
+    "gated density still 948/km2 — survivors are gentle BARE ground terrain-shape can't reject",
+    "drainage-proximity NOT productive at 30m (AUC 0.417) — flags erosion gullies",
+    "elevation AUC 0.974 partly a sampling-geography artifact",
+    "ground truth is UAE-side (transfer to Oman unproven)"
+   ],
+   "tradeoffs": "DEM-only first cut. Phase 2 spectral TESTED and REJECTED here: dry-season NDVI AUC=0.559 (~random), moisture indices <0.5; known sites (dry stone RUINS) have same NDVI as scree (0.059 vs 0.058). High Jebal Harim interior is spectrally barren (no oasis cultivation at elevation). Greenness/moisture prior does NOT help in abandoned high-interior terrain; may still help for active LOWER wadi-mouth villages (untested).",
+   "status": "phase-1-done; phase-2-spectral-rejected-for-high-interior",
+   "date": "2026-06-01"
+  }
+ ]
+}

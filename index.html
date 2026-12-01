@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hajar Heritage Surveyor</title>
+    <style>
+      html, body, #root {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        min-height: 100%;
+        background: #0A0E17;
+      }
+      body {
+        font-family: 'DM Sans', 'Segoe UI', system-ui, sans-serif;
+      }
+      * { box-sizing: border-box; }
+      a { text-decoration: none; }
+      button, select, textarea, input { font: inherit; }
+      input::file-selector-button {
+        margin-right: 10px;
+        border: 1px solid rgba(255,255,255,0.12);
+        background: rgba(255,255,255,0.06);
+        color: #e4e4e7;
+        border-radius: 6px;
+        padding: 6px 10px;
+        cursor: pointer;
+      }
+    </style>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="text/babel" data-type="module" src="./hajar-surveyor-dashboard.browser.jsx"></script>
+  </body>
+</html>

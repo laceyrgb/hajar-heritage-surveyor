@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hajar Heritage Surveyor - Working Dashboard</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #0a0e17; 
+            color: #d4d4d8;
+            height: 100vh;
+            overflow: hidden;
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+        .header {
+            background: #111827;
+            padding: 16px 24px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logo {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, #e8a838, #d97706);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+        .title {
+            font-size: 18px;
+            font-weight: bold;
+            color: white;
+        }
+        .subtitle {
+            font-size: 12px;
+            color: #a1a1aa;
+        }
+        .content {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+        .sidebar {
+            width: 350px;
+            border-right: 1px solid rgba(255,255,255,0.1);
+            padding: 16px;
+            overflow-y: auto;
+        }
+        .map-container {
+            flex: 1;
+            position: relative;
+        }
+        #map {
+            width: 100%;
+            height: 100%;
+        }
+        .map-controls {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .control-btn {
+            background: rgba(10,14,23,0.9);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .detection-item {
+            background: rgba(255,255,255,0.05);
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            border: 1px solid transparent;
+        }
+        .detection-item:hover {
+            background: rgba(255,255,255,0.08);
+        }
+        .detection-item.selected {
+            background: rgba(232,168,56,0.15);
+            border-color: #e8a838;
+        }
+        .detection-category {
+            font-size: 20px;
+            margin-right: 8px;
+        }
+        .detection-title {
+            font-weight: bold;
+            color: white;
+            font-size: 14px;
+        }
+        .detection-meta {
+            font-size: 11px;
+            color: #a1a1aa;
+            margin-top: 4px;
+        }
+        .detection-confidence {
+            font-size: 12px;
+            font-family: monospace;
+            color: #4ade80;
+            margin-top: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">🏔️</div>
+            <div>
+                <div class="title">Hajar Heritage Surveyor - Enhanced Dashboard</div>
+                <div class="subtitle">Real Map Integration • Archaeological Review Tool</div>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="sidebar">
+                <h3 style="color: white; margin-bottom: 16px;">Detections (6)</h3>
+                
+                <div class="detection-item selected" onclick="selectDetection('det-001')">
+                    <div style="display: flex; align-items: center;">
+                        <span class="detection-category">🏘️</span>
+                        <div>
+                            <div class="detection-title">Probable Stone Settlement</div>
+                            <div class="detection-meta">Wadi Shaam • 820m • 3,400m²</div>
+                            <div class="detection-confidence">92% confidence</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="detection-item" onclick="selectDetection('det-002')">
+                    <div style="display: flex; align-items: center;">
+                        <span class="detection-category">🌾</span>
+                        <div>
+                            <div class="detection-title">Ancient Terraced Agriculture</div>
+                            <div class="detection-meta">Wadi Helo • 640m • 12,000m²</div>
+                            <div class="detection-confidence">78% confidence</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="detection-item" onclick="selectDetection('det-003')">
+                    <div style="display: flex; align-items: center;">
+                        <span class="detection-category">💧</span>
+                        <div>
+                            <div class="detection-title">Possible Falaj System</div>
+                            <div class="detection-meta">Masafi Corridor • 450m • 800m²</div>
+                            <div class="detection-confidence">65% confidence</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="detection-item" onclick="selectDetection('det-004')">
+                    <div style="display: flex; align-items: center;">
+                        <span class="detection-category">⚰️</span>
+                        <div>
+                            <div class="detection-title">Possible Burial Cairns</div>
+                            <div class="detection-meta">Dibba Foothills • 380m • 600m²</div>
+                            <div class="detection-confidence">54% confidence</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 20px; padding: 12px; background: rgba(255,255,255,0.03); border-radius: 8px;">
+                    <div style="font-size: 12px; color: #a1a1aa; margin-bottom: 8px;">Dashboard Features:</div>
+                    <ul style="font-size: 11px; color: #71717a; padding-left: 16px;">
+                        <li>Real Leaflet.js map with satellite imagery</li>
+                        <li>Interactive markers with archaeological categories</li>
+                        <li>Click detection items to view on map</li>
+                        <li>Toggle between map and satellite views</li>
+                        <li>Professional dark theme for analyst review</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="map-container">
+                <div id="map"></div>
+                <div class="map-controls">
+                    <button class="control-btn" onclick="toggleSatellite()">
+                        <span>🌍</span> Toggle Satellite
+                    </button>
+                    <button class="control-btn" onclick="zoomToAll()">
+                        <span>🔍</span> Zoom to All
+                    </button>
+                    <button class="control-btn" onclick="showPending()">
+                        <span>⏳</span> Show Pending
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        // Initialize map centered on UAE Al Hajar region
+        const map = L.map('map').setView([25.3, 56.2], 10);
+        
+        // Add OpenStreetMap layer
+        const osmLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap contributors'
+        }).addTo(map);
+        
+        // Add satellite layer (initially hidden)
+        const satelliteLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+            attribution: '© Esri, Maxar, Earthstar Geographics',
+            opacity: 0.7
+        });
+        
+        let satelliteVisible = false;
+        
+        // Detection data
+        const detections = [
+            { id: 'det-001', lat: 25.1, lng: 56.1, category: '🏘️', color: '#e8a838', title: 'Stone Settlement' },
+            { id: 'det-002', lat: 25.1, lng: 56.1, category: '🌾', color: '#6bbf59', title: 'Terraced Field' },
+            { id: 'det-003', lat: 25.3, lng: 56.2, category: '💧', color: '#4a9bd9', title: 'Falaj System' },
+            { id: 'det-004', lat: 25.3, lng: 56.2, category: '⚰️', color: '#b07aa1', title: 'Burial Cairns' },
+            { id: 'det-005', lat: 25.2, lng: 56.2, category: '🏰', color: '#ff6b6b', title: 'Watchtower' },
+            { id: 'det-006', lat: 25.1, lng: 56.1, category: '🎨', color: '#ffd93d', title: 'Rock Art Site' }
+        ];
+        
+        // Create markers
+        const markers = {};
+        detections.forEach(det => {
+            const marker = L.marker([det.lat, det.lng], {
+                icon: L.divIcon({
+                    html: `<div style="
+                        width: 32px; height: 32px; background: ${det.color};
+                        border-radius: 50%; border: 3px solid white;
+                        display: flex; align-items: center; justify-content: center;
+                        color: white; font-size: 16px; font-weight: bold;
+                        box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+                    ">${det.category}</div>`,
+                    className: '',
+                    iconSize: [32, 32],
+                    iconAnchor: [16, 16]
+                })
+            }).addTo(map);
+            
+            marker.bindPopup(`
+                <div style="min-width: 200px;">
+                    <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+                        <span style="font-size: 24px">${det.category}</span>
+                        <div>
+                            <div style="font-weight: bold; color: #1f2937;">${det.title}</div>
+                            <div style="font-size: 12px; color: #6b7280;">${det.lat.toFixed(4)}N, ${det.lng.toFixed(4)}E</div>
+                        </div>
+                    </div>
+                    <div style="font-size: 13px; color: #4b5563;">
+                        Archaeological detection from satellite imagery analysis.
+                        Click detection in sidebar for detailed review.
+                    </div>
+                </div>
+            `);
+            
+            markers[det.id] = marker;
+        });
+        
+        // Map control functions
+        function toggleSatellite() {
+            if (satelliteVisible) {
+                map.removeLayer(satelliteLayer);
+                satelliteVisible = false;
+            } else {
+                map.addLayer(satelliteLayer);
+                satelliteVisible = true;
+            }
+        }
+        
+        function zoomToAll() {
+            const bounds = L.latLngBounds(detections.map(d => [d.lat, d.lng]));
+            map.fitBounds(bounds, { padding: [50, 50] });
+        }
+        
+        function showPending() {
+            // In a real app, this would filter markers
+            alert('Showing only pending detections (demo mode)');
+        }
+        
+        function selectDetection(detId) {
+            // Update sidebar selection
+            document.querySelectorAll('.detection-item').forEach(item => {
+                item.classList.remove('selected');
+            });
+            event.currentTarget.classList.add('selected');
+            
+            // Zoom to and highlight marker
+            const det = detections.find(d => d.id === detId);
+            if (det && markers[detId]) {
+                map.setView([det.lat, det.lng], 13);
+                markers[detId].openPopup();
+            }
+        }
+        
+        // Initial zoom to show all detections
+        zoomToAll();
+        
+        console.log('Hajar Heritage Surveyor Dashboard loaded successfully!');
+        console.log('Features:');
+        console.log('- Real Leaflet.js map with satellite toggle');
+        console.log('- 6 archaeological detection markers');
+        console.log('- Interactive sidebar with detection list');
+        console.log('- Professional dark theme for analyst review');
+    </script>
+</body>
+</html>
