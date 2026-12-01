@@ -72,7 +72,7 @@ L2A stack in `01b_enhanced_imagery.py` and EMIT for true hyperspectral.
 From this folder:
 
 ```bash
-cd /home/casey/.openclaw/workspace/hajar-heritage-surveyor
+cd ~/.openclaw/workspace/hajar-heritage-surveyor
 python3 -m http.server 8000
 ```
 

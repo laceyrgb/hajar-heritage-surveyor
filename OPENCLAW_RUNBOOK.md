@@ -13,7 +13,7 @@ for all detections before export.
 **Operator Role:** Execute pipeline stages sequentially. Flag blockers. Route
 human review tasks to Casey via WhatsApp/email.
 
-**Contact:** Casey — madhurdharti@gmail.com / +977 982-8477430
+**Contact:** Casey — [contact redacted] / [phone redacted]
 
 ---
 
