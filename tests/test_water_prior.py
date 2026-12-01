@@ -80,8 +80,8 @@ def test_sample_layers_reads_point_values():
     from affine import Affine
     transform = Affine(0.01, 0, 56.0, 0, -0.01, 26.2)   # origin top-left
     layer = np.arange(100, dtype=float).reshape(10, 10)
-    # point at col=3,row=4 -> lng=56.0, lat=26.2 ; value = 4*10+3 = 43
-    vals = wp.sample_layers([(26.2, 56.0)], {"L": layer}, transform)
+    # pixel centres: col=3,row=4 -> lng=56.035, lat=26.155 ; value = 4*10+3 = 43
+    vals = wp.sample_layers([(26.155, 56.035)], {"L": layer}, transform)
     # sample_layers takes (lat, lng) points
     assert vals[0]["L"] == 43.0
 

@@ -40,12 +40,14 @@ def test_terrain_gate_suppresses_unsuitable():
 
 def test_agreement_bonus_raises_confidence():
     priors, t = _priors()
-    # same geometry score; one sits on a near-drainage cell (more signals concur)
-    near = _det(26.1, 56.0)          # col5,row5 -> drainage_dist 10
-    far = _det(26.2, 56.1)           # suitable but far from drainage
+    # same geometry score; one sits on a near-drainage cell (more signals concur).
+    # Points sit at pixel centres (transform origin is the top-left corner, so
+    # row 5 / col 5 is lat 26.2-0.055, lng 56.0+0.055).
+    near = _det(26.145, 56.055)      # col5,row5 -> drainage_dist 10
+    far = _det(26.145, 56.085)       # suitable but far from drainage
     cands = fusion.fuse([near, far], priors, t)
-    cn = next(c for c in cands if round(c.lng, 2) == 56.0)
-    cf = next(c for c in cands if round(c.lng, 2) == 56.1)
+    cn = next(c for c in cands if round(c.lng, 2) == 56.06)
+    cf = next(c for c in cands if round(c.lng, 2) == 56.09)
     assert cn.confidence > cf.confidence
 
 
@@ -61,8 +63,8 @@ def test_candidate_carries_type_and_provenance():
 
 def test_prior_scores_sampled_at_centroid():
     priors, t = _priors()
-    c = fusion.fuse([_det(26.1, 56.0)], priors, t)[0]
-    assert c.prior_scores["drainage_dist_m"] == 10.0   # the near-drainage cell
+    c = fusion.fuse([_det(26.145, 56.055)], priors, t)[0]
+    assert c.prior_scores["drainage_dist_m"] == 10.0   # the near-drainage cell (col5,row5)
 
 
 def test_empty_input_safe():
