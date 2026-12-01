@@ -61,7 +61,7 @@
    "emirate": "Sharjah",
    "period": "Neolithic–Islamic",
    "source": "Kutterer 2013 GPS / MissionsOffroad",
-   "accuracy": "exact"
+   "accuracy": "0.1 deg (coarsened)"
   },
   {
    "id": "UAE-002",
@@ -73,7 +73,7 @@
    "emirate": "Sharjah",
    "period": "Islamic",
    "source": "Kutterer 2013 GPS / MissionsOffroad",
-   "accuracy": "exact"
+   "accuracy": "0.1 deg (coarsened)"
   },
   {
    "id": "UAE-003",
