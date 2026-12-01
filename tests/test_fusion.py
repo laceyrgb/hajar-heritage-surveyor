@@ -46,8 +46,8 @@ def test_agreement_bonus_raises_confidence():
     near = _det(26.145, 56.055)      # col5,row5 -> drainage_dist 10
     far = _det(26.145, 56.085)       # suitable but far from drainage
     cands = fusion.fuse([near, far], priors, t)
-    cn = next(c for c in cands if round(c.lng, 2) == 56.06)
-    cf = next(c for c in cands if round(c.lng, 2) == 56.09)
+    cn = min(cands, key=lambda c: c.lng)   # the near-drainage point
+    cf = max(cands, key=lambda c: c.lng)
     assert cn.confidence > cf.confidence
 
 
