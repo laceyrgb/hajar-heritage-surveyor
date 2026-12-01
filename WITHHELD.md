@@ -12,12 +12,14 @@ open so the method can be inspected, reused and criticised. It is deliberately
 | `legacy/` | superseded working dumps, unvetted |
 | `training_sites_database.py` | hard-coded site register with names and row-level records |
 | `.tif` / `.tiff` / `.gpkg` anywhere in the tree | georeferencing metadata locates sites exactly |
+| `web/public/candidates_musandam.json` | candidate catalogue for a named survey block; excluded by policy even at 0.1° |
+| `web/public/training_sites.geojson` | calibration site register; excluded by policy even at 0.1° |
 
 ## What was degraded rather than removed
 
 - **All coordinate pairs in this repository are snapped to 0.1 degrees** (~11 km).
-  This applies to the candidate catalogues in `web/public/`, the training sites
-  GeoJSON, the dashboards, the notebooks, the scripts and the documentation —
+  This applies to the candidate catalogues in `web/public/`, the dashboards, the
+  notebooks, the scripts and the documentation —
   every such value in the tree (verified: a scan for any number of the form
   `NN.NN`–`NN.NNNN` in the Gulf lat/lon range returns zero hits).
 - **Site names, labels and notes** in the candidate and training JSON files were

@@ -31,10 +31,9 @@ jobs:
           python -m py_compile "${FILES[@]}"
 
   # ----------------------------------------------------------------------
-  # Run the pytest suite. The tests only depend on pytest itself —
-  # review_ingest.py and georef.py have no third-party imports for the
-  # paths the tests exercise. If a test ever does need rasterio/affine,
-  # install them here.
+  # Run the pytest suite. tests/conftest.py imports numpy + rasterio to
+  # synthesise CORONA-like GeoTIFFs, so the geospatial/imaging deps the
+  # tests actually touch are installed here (no ML weights, no EO client).
   # ----------------------------------------------------------------------
   test:
     name: pytest
@@ -45,8 +44,10 @@ jobs:
         with:
           python-version: "3.11"
           cache: pip
-      - name: Install minimal test deps
-        run: pip install pytest
+      - name: Install test deps
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest numpy pandas pyyaml affine pillow rasterio opencv-python-headless
       - name: Run tests
         run: pytest tests/ -v
 

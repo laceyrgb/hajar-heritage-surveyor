@@ -77,3 +77,5 @@ web/.env.local
 # ...but keep the committed example (no secrets)
 !web/.env.local.example
 ops/cycles/*/review/reviewed_only.json
+web/public/candidates_musandam.json
+web/public/training_sites.geojson
